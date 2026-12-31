@@ -1,0 +1,203 @@
+/* WooCommerce Quiz Funnel. Scoped under .wqf, accent via --wqf-accent. */
+.wqf {
+	--wqf-accent: #7a1738;
+	--wqf-ink: #1d1d1f;
+	--wqf-muted: #6b6b70;
+	--wqf-line: #e3e3e6;
+	max-width: 760px;
+	margin: 0 auto;
+	color: var(--wqf-ink);
+	font-size: 16px;
+	line-height: 1.5;
+}
+.wqf * { box-sizing: border-box; }
+.wqf-live {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.wqf-progress {
+	height: 6px;
+	background: var(--wqf-line);
+	border-radius: 999px;
+	overflow: hidden;
+	margin-bottom: 14px;
+}
+.wqf-progress-bar {
+	height: 100%;
+	background: var(--wqf-accent);
+	border-radius: 999px;
+	transition: width 0.3s ease;
+}
+.wqf-step-label {
+	margin: 0 0 6px;
+	color: var(--wqf-muted);
+	font-size: 0.85em;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+.wqf-question {
+	margin: 0 0 18px;
+	font-size: 1.45em;
+	line-height: 1.25;
+	outline: none;
+}
+.wqf-answers {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+.wqf-answer {
+	appearance: none;
+	min-height: 56px;
+	padding: 14px 16px;
+	border: 2px solid var(--wqf-line);
+	border-radius: 12px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+.wqf-answer:hover { border-color: var(--wqf-accent); }
+.wqf-answer.is-selected {
+	border-color: var(--wqf-accent);
+	background: color-mix(in srgb, var(--wqf-accent) 8%, #fff);
+	font-weight: 600;
+}
+.wqf-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+.wqf-btn {
+	display: inline-block;
+	min-height: 48px;
+	padding: 12px 26px;
+	border: 2px solid var(--wqf-accent);
+	border-radius: 999px;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.wqf-btn-primary {
+	background: var(--wqf-accent);
+	color: #fff;
+}
+.wqf-btn-primary:hover { opacity: 0.9; color: #fff; }
+.wqf-btn-primary:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.wqf-btn-ghost {
+	background: transparent;
+	color: var(--wqf-accent);
+}
+.wqf-btn-large {
+	width: 100%;
+	padding: 16px 26px;
+	font-size: 1.05em;
+}
+.wqf-answer:focus-visible,
+.wqf-btn:focus-visible,
+.wqf-skip:focus-visible,
+.wqf-input:focus-visible {
+	outline: 3px solid color-mix(in srgb, var(--wqf-accent) 45%, #fff);
+	outline-offset: 2px;
+}
+.wqf-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+.wqf-input {
+	width: 100%;
+	min-height: 52px;
+	padding: 12px 14px;
+	border: 2px solid var(--wqf-line);
+	border-radius: 12px;
+	font: inherit;
+	margin-bottom: 14px;
+}
+.wqf-consent {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin-bottom: 16px;
+	color: var(--wqf-muted);
+	font-size: 0.95em;
+	cursor: pointer;
+}
+.wqf-consent input {
+	width: 20px;
+	height: 20px;
+	margin-top: 2px;
+	accent-color: var(--wqf-accent);
+	flex: none;
+}
+.wqf-error { color: #b00020; min-height: 1.2em; }
+.wqf-skip {
+	display: inline-block;
+	margin-top: 14px;
+	padding: 8px 4px;
+	border: 0;
+	background: none;
+	color: var(--wqf-muted);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.wqf-loading, .wqf-empty { color: var(--wqf-muted); }
+.wqf-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+	margin-bottom: 8px;
+}
+.wqf-card {
+	border: 1px solid var(--wqf-line);
+	border-radius: 14px;
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+}
+.wqf-card-image img {
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+	display: block;
+}
+.wqf-card-title {
+	margin: 12px 0 6px;
+	font-size: 1em;
+	line-height: 1.35;
+}
+.wqf-card-title a { color: inherit; text-decoration: none; }
+.wqf-card-title a:hover { color: var(--wqf-accent); }
+.wqf-card-price { margin: 0 0 14px; font-weight: 700; }
+.wqf-card-price del { color: var(--wqf-muted); font-weight: 400; }
+.wqf-card-price ins { text-decoration: none; }
+.wqf-card-cta {
+	margin-top: auto;
+	text-align: center;
+	padding: 10px 14px;
+	min-height: 44px;
+}
+@media (max-width: 700px) {
+	.wqf-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+	.wqf-answers { grid-template-columns: 1fr; }
+	.wqf-nav .wqf-btn { flex: 1; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.wqf-progress-bar, .wqf-answer, .wqf-btn { transition: none; }
+}
